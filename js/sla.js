@@ -86,7 +86,7 @@ setPage = function () {
       meta: [isAr() ? `${n} أنواع تقارير` : `${n} report types`, (isAr() ? `يمكنك تعديل ${mine}` : `You can edit ${mine}`)],
       foot: last ? `${isAr() ? 'آخر تغيير' : 'Last changed'} ${fdt(last.at)} · ${nm(last.by)}` : (isAr() ? 'لا تغييرات بعد' : 'No changes yet') },
   ];
-  return `<div class="page set-page"><div class="ptitle"><div><h1>${esc(t('Settings'))}</h1><p>${esc(isAr() ? 'إعدادات الإدارة لمركز مهام الدراسات' : 'Admin controls for the Studies Task Center')}</p></div></div>
+  return `<div class="page set-page"><div class="ptitle"><div><h1>${esc(t('Settings'))}</h1><p>${esc(isAr() ? 'إعدادات الإدارة لمنصة الدراسات' : 'Admin controls for the Studies Platform')}</p></div></div>
     <div class="set-grid">${tiles.map(x => `<button class="set-tile" data-go="${x.go}"><span class="set-ic">${ic(x.icon)}</span><span class="set-b"><b>${esc(x.t)}</b><span class="set-d">${esc(x.d)}</span><span class="set-m">${x.meta.map(m => `<i>${esc(m)}</i>`).join('')}</span><span class="set-f">${esc(x.foot)}</span></span>${ic(isAr() ? 'left' : 'right', 's')}</button>`).join('')}</div></div>`;
 };
 function slaPage() {

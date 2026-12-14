@@ -241,7 +241,7 @@ function bkExportPop(b) {
     if (x.dataset.bkx === 'csv') return saveFile(`studies-tasks-${stamp}.csv`, '﻿' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n'));
     try { await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'); } catch (err) { toast(L2('Could not load the PDF generator', 'تعذّر تحميل مولّد PDF'), 'alert'); return; }
     const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' }), W = [70, 190, 48, 40, 120, 70, 70, 90, 48, 58, 62], X = W.reduce((a, w, i) => (a.push(a[i] + w), a), [28]);
-    doc.setFontSize(14); doc.text('Studies Task Center — task export', 28, 36); doc.setFontSize(8); doc.setTextColor(110); doc.text(`${L.length} tasks · exported by ${PEOPLE[S.me].name} · ${new Date().toLocaleString('en-GB')}`, 28, 50); doc.setTextColor(20);
+    doc.setFontSize(14); doc.text('Studies Platform — task export', 28, 36); doc.setFontSize(8); doc.setTextColor(110); doc.text(`${L.length} tasks · exported by ${PEOPLE[S.me].name} · ${new Date().toLocaleString('en-GB')}`, 28, 50); doc.setTextColor(20);
     let y = 74;
     rows.forEach((r, i) => { if (y > 560) { doc.addPage(); y = 40; } if (!i) { doc.setFillColor(30, 30, 30); doc.rect(24, y - 11, 794, 16, 'F'); doc.setTextColor(255); } else if (i % 2) { doc.setFillColor(246, 248, 244); doc.rect(24, y - 11, 794, 16, 'F'); } r.forEach((c, j) => doc.text(doc.splitTextToSize(String(c), W[j] - 6)[0], X[j], y)); if (!i) doc.setTextColor(20); y += 16; });
     saveFile(`studies-tasks-${stamp}.pdf`, doc.output('blob'));
