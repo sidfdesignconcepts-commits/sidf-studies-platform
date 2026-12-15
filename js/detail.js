@@ -137,8 +137,8 @@ function detailPage(tk) {
 }
 function depLine(dep) {
   const ok = dep.status === 'approved';
-  return `${ic('link', 's')}<span class="grow">${isAr() ? 'يعتمد على' : 'Depends on'} <b>${esc(tyl(dep.type))}</b> <span class="muted">${esc(dep.id)} · ${esc(stl(vst(dep)))}</span></span>
-    <span class="dep-acts"><button class="btn sm ${ok ? 'pri' : ''}" data-rdep="${dep.id}">${ic(ok ? 'file' : 'eye', 's')}${ok ? (isAr() ? 'قراءة التقرير' : 'Read report') : (isAr() ? 'عرض المسودة' : 'View draft')}</button><button class="btn sm ghost" data-open="${dep.id}">${isAr() ? 'تفاصيل المهمة' : 'Task details'}${ic(isAr() ? 'left' : 'right', 's')}</button></span>`;
+  return `${ic('link', 's')}<span>${isAr() ? 'يعتمد على' : 'Depends on'} <b>${esc(tyl(dep.type))}</b> <span class="muted">${esc(dep.id)} · ${esc(stl(vst(dep)))}</span></span>
+    <span class="split-g"><button class="sg-main" data-rdep="${dep.id}">${ic(ok ? 'file' : 'eye', 's')}${ok ? (isAr() ? 'قراءة التقرير' : 'Read report') : (isAr() ? 'عرض المسودة' : 'View draft')}</button><button class="sg-dd" data-depmenu="${dep.id}" aria-haspopup="menu" aria-label="${isAr() ? 'خيارات أخرى' : 'More options'}">${ic('down', 's')}</button></span><span class="grow"></span>`;
 }
 function simStudies(tk) {
   const c = CLIENTS[tk.client], ty = TYPES[tk.type].short;
@@ -147,7 +147,7 @@ function simStudies(tk) {
   return `<section class="card sim"><div class="card-h"><div><h3>${SPARK(14)} ${isAr() ? 'دراسات سابقة مشابهة' : 'Similar past studies'}</h3><div class="tiny muted">${isAr() ? 'اختارها الذكاء الاصطناعي حسب القطاع ونوع التقرير وحجم المشروع' : 'Matched by AI on sector, report type and project size'}</div></div><button class="btn sm ghost" data-go="library">${isAr() ? 'كل المكتبة' : 'Open Library'}${ic(isAr() ? 'left' : 'right', 's')}</button></div>
     <div class="sim-g">${L.map((x, i) => { const p = pct(x, i); return `<button class="sim-c" data-libp="${x.id}"><span class="row" style="gap:8px"><span class="tchip">${esc(x.type)}</span><span class="tiny muted">${esc(x.year)}</span><span class="grow"></span><span class="sim-p">${p}%</span></span>
       <b class="sim-t">${esc(x.title)}</b><span class="tiny muted ell">${esc(CLIENTS[x.client] ? (isAr() ? CLIENTS[x.client].ar : CLIENTS[x.client].en) : x.sector)} · ${esc(x.sector)}</span>
-      <span class="sim-bar"><i style="width:${p}%"></i></span><span class="sim-o">${ic('file', 's')}${isAr() ? 'فتح التقرير' : 'Open report'}</span></button>`; }).join('')}</div></section>`;
+      <span class="sim-sep"></span><span class="sim-o">${ic('file', 's')}${isAr() ? 'فتح التقرير' : 'Open report'}</span></button>`; }).join('')}</div></section>`;
 }
 function tabOverview(tk) {
   const done = tk.checklist.filter(x => x.done).length;

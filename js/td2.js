@@ -8,8 +8,9 @@ function depLibId(dep) {
   return id;
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-rdep],[data-lwtask]'); if (!b) return;
+  const b = e.target.closest('[data-rdep],[data-lwtask],[data-depmenu]'); if (!b) return;
   e.stopPropagation();
+  if (b.dataset.depmenu) { const id = b.dataset.depmenu, p = pop(b.closest('.split-g'), `<div class="menu"><button data-open="${id}">${ic('tasks', 's')}${esc(L3('View task details', 'عرض تفاصيل المهمة'))}</button></div>`, 210); p.querySelector('[data-open]').addEventListener('click', () => p.remove()); return; }
   if (b.dataset.lwtask) { const t0 = b.dataset.lwtask; if (S.lwFrom && S.lwFrom.task === t0) S.lwFrom = null; S.tab = 'overview'; go('task-' + t0); return; }
   const dep = byId(b.dataset.rdep), r = route(); if (!dep) return;
   if (dep.status !== 'approved') { go('word-' + dep.id); return; }
