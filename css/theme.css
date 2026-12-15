@@ -362,3 +362,5 @@ body:has(.w-side) .handoff{inset-inline-end:400px}
 .fx3-s{padding:20px 22px 22px}
 .fx3-h{font-size:26px}.fx3-h b{font-size:40px}
 .fx3-ill{width:96px;height:76px;inset-inline-end:20px}
+.fx3-ill{inset-inline-end:auto!important;inset-inline-start:22px;top:22px}
+.fx3-s{justify-content:flex-end;padding-bottom:26px}

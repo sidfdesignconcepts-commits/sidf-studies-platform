@@ -69,7 +69,7 @@ function dvHero() {
     rec: { n: D.rc.length, l: L3('recently opened', 'فُتحت مؤخراً'), sub: L3('Tasks, drafts and reports you opened lately', 'المهام والمسودات والتقارير التي فتحتها مؤخراً'), cta: '' }
   };
   return `<section class="card fx3" data-fx="${tab}"><div class="fx3-pat"></div>
-    <div class="fx3-r"><div class="fx3-hex"></div>${tabs.map(x => { const p = P[x[0]]; return `<div class="fx3-s ${tab === x[0] ? 'on' : ''}" data-fxs="${x[0]}"><span class="fx2-chip"><i></i>${esc(L3('Today', 'اليوم'))}</span><div class="fx3-ill">${DV_ILL[x[0]]}</div><h2 class="fx3-h"><b>${p.n}</b> ${esc(p.l)}</h2><p class="fx3-sub">${esc(p.sub)}</p>${p.cta}</div>`; }).join('')}</div>
+    <div class="fx3-r"><div class="fx3-hex"></div>${tabs.map(x => { const p = P[x[0]]; return `<div class="fx3-s ${tab === x[0] ? 'on' : ''}" data-fxs="${x[0]}"><div class="fx3-ill">${DV_ILL[x[0]]}</div><h2 class="fx3-h"><b>${p.n}</b> ${esc(p.l)}</h2><p class="fx3-sub">${esc(p.sub)}</p></div>`; }).join('')}</div>
     <div class="fx3-l"><div class="fx2-lh"><h2>${esc(L3('Your focus', 'تركيزك'))}</h2><div class="seg sm" role="tablist">${tabs.map(x => `<button role="tab" aria-selected="${tab === x[0]}" class="${tab === x[0] ? 'on' : ''}" data-fxtab="${x[0]}">${esc(x[1])}${x[2] ? `<span class="fx-n">${x[2]}</span>` : ''}</button>`).join('')}</div></div>
     <div class="fx3-panes">${tabs.map(x => `<div class="fx-list fx3-p ${tab === x[0] ? 'on' : ''}" data-fxp="${x[0]}" role="tabpanel">${L[x[0]]}</div>`).join('')}</div></div></section>`;
 }
