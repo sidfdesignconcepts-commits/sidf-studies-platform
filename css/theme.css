@@ -397,3 +397,8 @@ body:has(.w-side) .handoff{inset-inline-end:400px}
 .split-g button:hover{background:#F1F6EC}
 .trk-note:has(.split-g)>span:first-of-type{flex:none}.trk-note>.split-g{flex:none}
 .sim-sep{height:1px;background:var(--line);margin:2px 0}
+.split-g button{border:0;border-radius:0;margin:0;font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+.split-g .sg-dd{border-inline-start:1px solid var(--line)!important}
+.split-g{background:#fff;transition:border-color .15s,box-shadow .15s}
+.split-g:hover{border-color:#B9CDA8}
+.split-g button:focus-visible{outline:2px solid #7DAA58;outline-offset:-2px}
