@@ -79,7 +79,7 @@ function after(r) {
   if (r.name === 'word') wordAfter(byId(r.id));
   if (r.name === 'lib') lwAfter(); else if ($('.main')) $('.main').onscroll = null;
   if (r.name === 'task') { const tk = byId(r.id); tk && bindCopilot(tk, 'task'); $$('.td-side .msgs').forEach(m => m.parentElement.scrollTop = 1e6); }
-  if (r.name === 'tasks' && S.view === 'board') boardDnD();
+  if (r.name === 'tasks' && S.view === 'board') { boardDnD(); boardFocus(); }
   if (r.name === 'tasks' && S.view === 'gantt') { const g = $('.gantt'), td = $('.g-today'); if (g && td) g.scrollLeft = isAr() ? -Math.max(0, 300 + 14 * 34) : Math.max(0, 14 * 34); }
 }
 
@@ -104,7 +104,7 @@ document.addEventListener('click', e => {
   if (d.filters != null) { filtersPop(b); return; }
   if (d.tst) { S._ret = d.tst === 'ret'; S.f.sla = ['risk', 'late', 'pause'].includes(d.tst) ? d.tst : 'all'; render(); return; }
   if (d.fset) { const [k, v] = d.fset.split(':'); if (k === 'group') { S.group = v; LS.set('group', v); } else S.f[k] = v; closePop(); render(); return; }
-  if (d.clear != null) { S.f = { dept: 'all', type: 'all', prio: 'all', sla: 'all' }; S.q = ''; S._ret = false; render(); return; }
+  if (d.clear != null) { S.f = { dept: 'all', type: 'all', prio: 'all', sla: 'all' }; S.q = ''; S._ret = false; if (typeof FF0 === 'function') S.ff = FF0(); render(); return; }
   if (d.grp) { S.closedGroups[d.grp] = !S.closedGroups[d.grp]; b.closest('.grp').classList.toggle('closed'); return; }
   if (d.sortk) { S.sort = { k: d.sortk, d: S.sort.k === d.sortk ? -S.sort.d : 1 }; render(); return; }
   if (d.newtask != null) { newTask(); return; }

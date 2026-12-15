@@ -242,3 +242,35 @@ tableView = function (L) {
 };
 document.addEventListener('click', e => { const th = e.target.closest('th[data-sortk]'); if (!th || e.target.closest('.bkx')) return; const k = th.dataset.sortk; S.sort = { k, d: S.sort.k === k ? -S.sort.d : 1 }; render(); });
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('th[data-sortk]')) { e.preventDefault(); e.target.click(); } });
+
+/* ---------- keep results in view after filtering ----------
+   Board: if no visible column holds a card, scroll to the first column that does.
+   Calendar: when the filters change and the shown month has no matching task, jump to the month with the nearest one. */
+function boardFocus() {
+  const bd = $('.board'); if (!bd) return;
+  const cols = [...bd.querySelectorAll('.bcol')], br = bd.getBoundingClientRect();
+  const vis = c => { const r = c.getBoundingClientRect(); return r.right > br.left + 24 && r.left < br.right - 24; };
+  const has = c => !!c.querySelector('.kcard');
+  if (cols.some(c => vis(c) && has(c))) return;
+  const t = cols.find(has); if (!t) return;
+  const r = t.getBoundingClientRect();
+  bd.scrollBy({ left: isAr() ? r.right - br.right + 8 : r.left - br.left - 8, behavior: 'smooth' });
+}
+const _calViewTC = calView;
+calView = function (L) {
+  const sig = JSON.stringify([S.f, S.ff, S.q, S.mine, S._ret]);
+  if (sig !== S._calSig) {
+    S._calSig = sig;
+    if (L.length) {
+      const now = new Date(), base = new Date(now.getFullYear(), now.getMonth() + S.calMonth, 1);
+      const inMonth = x => { const d = new Date(x.due); return d.getFullYear() === base.getFullYear() && d.getMonth() === base.getMonth(); };
+      if (!L.some(inMonth)) {
+        const mid = base.getTime() + 15 * DAY;
+        const near = L.reduce((a, x) => Math.abs(new Date(x.due) - mid) < Math.abs(new Date(a.due) - mid) ? x : a, L[0]);
+        const d = new Date(near.due);
+        S.calMonth = (d.getFullYear() - now.getFullYear()) * 12 + d.getMonth() - now.getMonth();
+      }
+    }
+  }
+  return _calViewTC(L);
+};
