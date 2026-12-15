@@ -51,9 +51,7 @@ const _stageTrackerSla = stageTracker;
 stageTracker = function (tk) {
   const h = _stageTrackerSla(tk), x = stageDue(tk); if (!x) return h;
   const mine = canAct(tk), nm2 = isAr() ? x.s[4] : x.s[3];
-  const line = `<div class="trk-sd"><span class="trk-sdl">${ic('clock', 's')}${esc(mine ? (isAr() ? 'مرحلتك' : 'Your stage') : (isAr() ? 'المرحلة الحالية' : 'Current stage'))}</span><b>${esc(nm2)}</b>
-    <span class="muted">${esc(x.rework ? (isAr() ? 'مهلة التعديل ' : 'rework allowance ') + dLab(x.days) : (isAr() ? 'مدة المرحلة ' : 'stage SLA ') + dLab(x.days))} · ${esc(isAr() ? 'تستحق' : 'due')} ${fdate(x.due.toISOString())}</span>${stageChip(tk)}
-    <span class="grow"></span><span class="tiny muted">${esc(isAr() ? 'استحقاق الحالة' : 'Case due')} ${fdate(tk.due)}</span></div>`;
+  const line = `<div class="trk-sd"><span class="trk-sdl">${ic('clock', 's')}${esc(mine ? (isAr() ? 'مرحلتك' : 'Your stage') : (isAr() ? 'المرحلة الحالية' : 'Current stage'))}</span><span class="muted">${esc(x.rework ? (isAr() ? 'مهلة التعديل ' : 'rework allowance ') + dLab(x.days) : (isAr() ? 'مدة المرحلة ' : 'stage SLA ') + dLab(x.days))} · ${esc(isAr() ? 'تستحق' : 'due')} ${fdate(x.due.toISOString())}</span>${stageChip(tk)}</div>`;
   return h.replace('<div class="trk-bar">', line + '<div class="trk-bar">');
 };
 stepSla = function (tk, s) { const k = SLA_ST.find(x => x[1] === s.i); return k ? planOf(tk).st[k[0]] : s.sla; };

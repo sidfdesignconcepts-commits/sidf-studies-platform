@@ -76,12 +76,12 @@ function stageTracker(tk) {
   const note = appr ? `${ic('lock', 's')}${isAr() ? 'معتمد ونهائي — نُشر في تمكين+ والمكتبة.' : 'Approved and final — published to Tamkeen+ and the library.'}`
     : tk.status === 'returned' && ret ? `${ic('refresh', 's')}<span><b>${esc(nm(ret.by))}</b> ${isAr() ? 'طلب تعديلات' : 'requested changes'}: ${esc(ret.text.replace(/^Changes requested:\s*/i, ''))}</span>`
     : tk.status === 'onhold' ? `${ic('pause', 's')}<span><b>${isAr() ? 'مستوى الخدمة موقوف' : 'SLA paused'}:</b> ${esc(tk.hold)}</span>`
-    : dep ? `${ic('link', 's')}<span>${isAr() ? 'يعتمد على' : 'Depends on'} <button class="lnk" data-open="${dep.id}">${dep.id}</button> (${esc(stl(vst(dep)))})</span>` : '';
+    : dep ? depLine(dep) : '';
   const tone = appr ? 'ok' : tk.status === 'returned' ? 'err' : tk.status === 'onhold' ? 'warn' : '';
   return `<section class="trk ${tone}"><div class="trk-top">
       <div class="trk-now"><span class="trk-lbl">${appr ? (isAr() ? 'مكتملة' : 'Completed') : (isAr() ? 'الخطوة' : 'Step') + ' ' + (curI + 1) + (isAr() ? ' من ' : ' of ') + St.length}</span><b>${esc(appr ? (isAr() ? 'نُشر في تمكين+' : 'Published to Tamkeen+') : stageName(tk))}</b></div>
       ${!appr ? `<div class="trk-who">${o ? av(o, 'sm') : av('system', 'sm')}<span>${esc(o ? nm(o) : 'Tamkeen+')}</span></div>` : ''}
-      <span class="grow"></span>${slaChip(tk)}
+      <span class="grow"></span>
       <button class="btn sm ghost" data-tab="overview" data-goproc>${isAr() ? 'سير العمل' : 'View process'}${ic('down', 's')}</button></div>
     <div class="trk-bar">${St.map((s, i) => `<i class="${appr || i < curI ? 'd' : i === curI ? 'c' + (tk.status === 'returned' ? ' r' : tk.status === 'onhold' ? ' h' : '') : ''}" title="${esc((isAr() ? s.ar : s.en) + ' — ' + roleLbl(s.who))}"></i>`).join('')}</div>
     ${note ? `<div class="trk-note">${note}${tk.status === 'returned' && canAct(tk) ? `<button class="btn sm" data-dact="openword">${isAr() ? 'المعالجة في Word' : 'Address in Word'}</button>` : tk.status === 'onhold' && canAct(tk) ? `<button class="btn sm" data-dact="resume">${esc(t('Resume'))}</button>` : ''}</div>` : ''}</section>`;
@@ -103,9 +103,9 @@ function propsPanel(tk) {
   const pPer = (id, r, tid) => `<div class="pp-person" ${tid ? `data-open="${tid}" title="${esc(tid)}"` : ''}>${av(id, 'sm')}<span class="grow ell">${esc(nm(id))}</span><span class="pp-role ell">${esc(isAr() ? (RL[r] || r) : (RLE[r] || r))}</span></div>`;
   const seen = new Set([tk.officer]), others = TASKS.filter(x => x.client === tk.client && x.id !== tk.id && x.officer && !seen.has(x.officer) && seen.add(x.officer)).slice(0, 4);
   return `<aside class="pp"><div class="pp-sec"><div class="pp-h">${isAr() ? 'التفاصيل' : 'Details'}</div>
-    ${P(t('Status'), pill(tk))}${P(isAr() ? 'لدى' : 'With', o ? av(o, 'sm') + `<span>${esc(nm(o))}</span>` : '—')}${P(t('Due'), `<span>${fdate(tk.due, { day: '2-digit', month: 'short', year: 'numeric' })}</span>${tk.status === 'approved' ? '' : slaChip(tk)}`)}${P(t('Priority'), prio(tk.priority))}${P(t('Type'), `<span>${esc(tyl(tk.type))}</span>`)}${P(t('Received'), `<span>${fdate(tk.received, { day: '2-digit', month: 'short', year: 'numeric' })}</span>`)}</div>
+    ${P(t('Status'), pill(tk))}${P(isAr() ? 'لدى' : 'With', o ? av(o, 'sm') + `<span>${esc(nm(o))}</span>` : '—')}${P(t('Due'), `<span>${fdate(tk.due, { day: '2-digit', month: 'short', year: 'numeric' })}</span>${tk.status === 'approved' ? '' : slaChip(tk)}`)}${P(t('Priority'), prio(tk.priority))}${P(t('Received'), `<span>${fdate(tk.received, { day: '2-digit', month: 'short', year: 'numeric' })}</span>`)}</div>
     <div class="pp-sec"><div class="pp-h">${isAr() ? 'العميل' : 'Client'}</div><div class="pp-client"><b>${esc(cn(tk))}</b><span class="tiny muted">${esc(c.sector)} · ${esc(c.city)}</span></div>
-    ${P(isAr() ? 'طلب التمويل' : 'Loan application', `<span>${esc(c.la)}</span>`)}${P(isAr() ? 'التمويل' : 'Financing', `<span>${esc(sar(c.loan))}</span>`)}${P(t('Requester'), av(tk.requester, 'sm') + `<span>${esc(nm(tk.requester))}</span>`)}</div>
+    ${P(isAr() ? 'طلب التمويل' : 'Loan application', `<span>${esc(c.la)}</span>`)}${P(t('Requester'), av(tk.requester, 'sm') + `<span>${esc(nm(tk.requester))}</span>`)}</div>
     <div class="pp-sec ppl"><div class="pp-h">${isAr() ? 'الفريق' : 'People'}</div>${team.map(p => pPer(p[1], p[0])).join('')}
     ${others.length ? `<div class="pp-sh">${isAr() ? 'أخصائيون آخرون على هذا العميل' : 'Other officers on this client'}</div>${others.map(x => pPer(x.officer, (isAr() ? 'أخصائي · ' : 'Officer · ') + TYPES[x.type].short, x.id)).join('')}` : ''}
     <div class="pp-sh">${isAr() ? 'العلاقة والمحفظة' : 'Relationship & portfolio'}</div>${pPer('u-faraj', 'RM')}${pPer('u-sudairi', 'PM')}</div></aside>`;
@@ -130,20 +130,32 @@ function detailPage(tk) {
     ${subbar([[t('Task Center'), 'tasks'], [tk.dept === 'PSD' ? (isAr() ? 'الدراسات الفنية' : 'Project Studies') : (isAr() ? 'الدراسات التسويقية' : 'Market Studies'), 'tasks', tk.dept], [tyl(tk.type), 'tasks', tk.dept + ':' + tk.type], [tk.id]], 'tasks', `<button class="btn sm ghost" data-copyid="${tk.id}">${ic('link', 's')}${isAr() ? 'نسخ المعرّف' : 'Copy ID'}</button>`)}
     <header class="tdh"><div class="tdh-l"><h1>${esc(ttl(tk))}</h1><div class="td-sub"><b>${esc(tk.id)}</b> · ${esc(isAr() ? ({ 'Building materials': 'مواد البناء', 'Petrochemicals': 'البتروكيماويات', 'Food processing': 'الصناعات الغذائية', 'Packaging': 'التغليف', 'Metals': 'المعادن', 'Pharmaceuticals': 'الأدوية', 'Renewables': 'الطاقة المتجددة' }[c.sector] || c.sector) : c.sector)}</div></div><div class="acts">${primaryActs(tk)}</div></header>
     ${stageTracker(tk)}
-    <div class="td-grid"><div class="td-body"><div class="tabs">${tabs.map(x => `<button data-tab="${x[0]}" class="${S.tab === x[0] ? 'on' : ''}">${esc(t(x[1]))}${x[2] ? `<span class="n">${x[2]}</span>` : ''}</button>`).join('')}</div><div class="td-tab">${body(tk)}</div></div>${propsPanel(tk)}</div>
+    <div class="td-body td-full"><div class="tabs">${tabs.map(x => `<button data-tab="${x[0]}" class="${S.tab === x[0] ? 'on' : ''}">${esc(t(x[1]))}${x[2] ? `<span class="n">${x[2]}</span>` : ''}</button>`).join('')}</div><div class="td-tab">${body === tabOverview ? `<div class="td-grid ov-grid"><div class="ov-main">${body(tk)}</div>${propsPanel(tk)}</div>` : body(tk)}</div></div>
   </div></div>
   <aside class="td-side ${S.panel ? 'open' : ''}"><nav class="rail">${rail.map(r => `<button data-panel="${r[0]}" class="${S.panel === r[0] ? 'on' : ''}" title="${esc(r[2])}">${ic(r[1], 'l')}<span>${esc(r[2])}</span>${r[3] ? `<span class="bdg">${r[3]}</span>` : ''}</button>`).join('')}</nav>
     <div class="panel ${S.panel ? '' : 'closed'}">${S.panel === 'ai' ? panelHead(isAr() ? 'المساعد الذكي' : 'Copilot', true) + copilot(tk, 'task') : S.panel === 'cmts' ? commentsPanel(tk) : S.panel === 'act' ? panelHead(t('Activity')) + `<div class="panel-b">${timeline(tk)}</div>` : ''}</div></aside></main>`;
 }
+function depLine(dep) {
+  const ok = dep.status === 'approved';
+  return `${ic('link', 's')}<span class="grow">${isAr() ? 'يعتمد على' : 'Depends on'} <b>${esc(tyl(dep.type))}</b> <span class="muted">${esc(dep.id)} · ${esc(stl(vst(dep)))}</span></span>
+    <span class="dep-acts"><button class="btn sm ${ok ? 'pri' : ''}" data-rdep="${dep.id}">${ic(ok ? 'file' : 'eye', 's')}${ok ? (isAr() ? 'قراءة التقرير' : 'Read report') : (isAr() ? 'عرض المسودة' : 'View draft')}</button><button class="btn sm ghost" data-open="${dep.id}">${isAr() ? 'تفاصيل المهمة' : 'Task details'}${ic(isAr() ? 'left' : 'right', 's')}</button></span>`;
+}
+function simStudies(tk) {
+  const c = CLIENTS[tk.client], ty = TYPES[tk.type].short;
+  const L = LIB.filter(x => !x.hidden && x.task !== tk.id).map(x => ({ x, s: (x.sector === c.sector ? 60 : 0) + (x.type === ty ? 25 : 0) + (x.rel || 0) / 10 })).sort((a, b) => b.s - a.s).slice(0, 3).map(o => o.x);
+  const pct = (x, i) => Math.max(62, Math.min(98, (x.sector === c.sector ? 84 : 66) + (x.type === ty ? 8 : 0) - i * 3 + ((x.rel || 90) % 5)));
+  return `<section class="card sim"><div class="card-h"><div><h3>${SPARK(14)} ${isAr() ? 'دراسات سابقة مشابهة' : 'Similar past studies'}</h3><div class="tiny muted">${isAr() ? 'اختارها الذكاء الاصطناعي حسب القطاع ونوع التقرير وحجم المشروع' : 'Matched by AI on sector, report type and project size'}</div></div><button class="btn sm ghost" data-go="library">${isAr() ? 'كل المكتبة' : 'Open Library'}${ic(isAr() ? 'left' : 'right', 's')}</button></div>
+    <div class="sim-g">${L.map((x, i) => { const p = pct(x, i); return `<button class="sim-c" data-libp="${x.id}"><span class="row" style="gap:8px"><span class="tchip">${esc(x.type)}</span><span class="tiny muted">${esc(x.year)}</span><span class="grow"></span><span class="sim-p">${p}%</span></span>
+      <b class="sim-t">${esc(x.title)}</b><span class="tiny muted ell">${esc(CLIENTS[x.client] ? (isAr() ? CLIENTS[x.client].ar : CLIENTS[x.client].en) : x.sector)} · ${esc(x.sector)}</span>
+      <span class="sim-bar"><i style="width:${p}%"></i></span><span class="sim-o">${ic('file', 's')}${isAr() ? 'فتح التقرير' : 'Open report'}</span></button>`; }).join('')}</div></section>`;
+}
 function tabOverview(tk) {
-  const deps = tk.deps.map(byId).filter(Boolean), linked = TASKS.filter(x => x.client === tk.client && x.id !== tk.id && !tk.deps.includes(x.id));
-  const done = tk.checklist.filter(x => x.done).length, na = nextAction(tk);
+  const done = tk.checklist.filter(x => x.done).length;
   return `<div class="ov">
-    <div class="card"><div class="card-h"><h3>${isAr() ? 'الطلب' : 'Request'}</h3><span class="tiny muted">${esc(tk.origin)}</span></div><div class="card-b ov-desc">${esc(tk.desc)}</div></div>
+    <div class="card"><div class="card-h"><h3>${isAr() ? 'الطلب' : 'Request'}</h3><span class="tiny muted">${esc(tk.origin.split('·')[0].trim())}</span></div><div class="card-b ov-desc">${esc(tk.desc)}</div></div>
+    ${simStudies(tk)}
     ${processList(tk)}
     <div class="card"><div class="card-h"><h3>${isAr() ? 'قائمة التحقق' : 'Checklist'} <span class="tiny muted" style="font-weight:500">${done}/${tk.checklist.length}</span></h3><button class="btn sm ghost" data-aichk>${SPARK(12)}${isAr() ? 'اقترح بنوداً' : 'Suggest items'}</button></div><div class="card-b"><div class="bar" style="margin-bottom:6px"><i style="width:${Math.round(done / Math.max(1, tk.checklist.length) * 100)}%"></i></div><div class="chkl">${tk.checklist.map((x, i) => `<label class="${x.done ? 'done' : ''}"><input type="checkbox" data-chk="${i}" ${x.done ? 'checked' : ''} ${canAct(tk) && tk.stage === 3 ? '' : 'disabled'}><span>${esc(x.t)}</span>${x.ai ? '<span class="ai-tag">AI</span>' : ''}</label>`).join('')}</div></div></div>
-    <div class="ov-2"><div class="card"><div class="card-h"><h3>${isAr() ? 'الاعتماديات والمرتبطة' : 'Dependencies & linked'}</h3></div><div class="card-b">${deps.map(d => `<div class="dep" data-id="${d.id}">${ic('link')}<span class="grow"><b>${d.id}</b><div class="tiny muted">${esc(tyl(d.type))} · ${isAr() ? 'يغذي هذا التقرير' : 'feeds this report'}</div></span>${pill(d)}</div>`).join('')}${linked.map(d => `<div class="dep" data-id="${d.id}">${ic('layers')}<span class="grow"><b>${d.id}</b><div class="tiny muted">${esc(tyl(d.type))} · ${isAr() ? 'نفس العميل' : 'same client'}</div></span>${pill(d)}</div>`).join('') || (deps.length ? '' : `<div class="tiny muted">${isAr() ? 'لا توجد' : 'None'}</div>`)}</div></div>
-      <div class="card"><div class="card-h"><h3>${isAr() ? 'دراسات سابقة مشابهة' : 'Similar past studies'}</h3><span class="ai-tag">AI</span></div><div class="card-b">${LIB.filter(x => x.sector === CLIENTS[tk.client].sector).concat(LIB.slice(0, 2)).slice(0, 3).map(x => `<div class="dep" data-libp="${x.id}">${ic('lib')}<span class="grow">${esc(x.title)}<div class="tiny muted">${esc(x.type)} · ${x.year}</div></span><span class="tiny b" style="color:var(--pur700)">${x.rel}%</span></div>`).join('')}</div></div></div>
   </div>`;
 }
 function tabDocs(tk) {

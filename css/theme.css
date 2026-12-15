@@ -364,3 +364,29 @@ body:has(.w-side) .handoff{inset-inline-end:400px}
 .fx3-ill{width:96px;height:76px;inset-inline-end:20px}
 .fx3-ill{inset-inline-end:auto!important;inset-inline-start:22px;top:22px}
 .fx3-s{justify-content:flex-end;padding-bottom:26px}
+/* ---------- task detail v4 ---------- */
+:root{--cur:#E07B24;--cur-bg:rgba(224,123,36,.14)}
+.td-full{min-width:0}
+.td-full>.tabs{margin-bottom:4px}
+.ov-grid{grid-template-columns:minmax(0,1fr) 368px}
+.ov-main{min-width:0}
+/* current step in orange */
+.trk-bar i.c{background:var(--cur)!important;box-shadow:0 0 0 3px var(--cur-bg)!important}
+.pl li.c .pl-dot{border-color:var(--cur);color:#B45A10;box-shadow:0 0 0 4px var(--cur-bg)}
+.pl li.c .pl-b b{color:#B45A10}.pl-m.cur{color:#B45A10}
+/* dependency line */
+.trk-note .dep-acts{display:flex;gap:8px;flex:none}
+.trk-note .dep-acts .btn{height:30px}
+/* similar past studies */
+.sim{border-color:#DCE6D3;background:linear-gradient(180deg,#F6F9F3 0,#fff 72px)}
+.sim .card-h{align-items:flex-start}
+.sim h3{display:flex;align-items:center;gap:6px}
+.sim-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 16px 16px}
+.sim-c{display:flex;flex-direction:column;gap:6px;text-align:start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;transition:border-color .15s,box-shadow .15s,transform .15s;min-width:0}
+.sim-c:hover{border-color:#9DBB83;box-shadow:0 6px 18px rgba(75,111,46,.12);transform:translateY(-1px)}
+.sim-t{font-size:13.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.sim-p{font-size:12px;font-weight:700;color:#3E6A1F}
+.sim-bar{height:4px;border-radius:4px;background:var(--n100);overflow:hidden}.sim-bar i{display:block;height:100%;background:#7DAA58;border-radius:4px}
+.sim-o{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#3E6A1F;margin-top:2px}
+@container (max-width:900px){.sim-g{grid-template-columns:minmax(0,1fr)}.ov-grid{grid-template-columns:minmax(0,1fr)!important}}
+.lw-task{margin-inline-start:6px}

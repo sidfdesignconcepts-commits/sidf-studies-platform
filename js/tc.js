@@ -147,7 +147,7 @@ propsPanel = function (tk) {
   let h = _ppTC(tk); if (!edCan(tk)) return h;
   const wrap = (lab, f) => { h = h.replace(new RegExp(`(<span class="pp-k">${lab.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</span><span class="pp-v">)([\\s\\S]*?)(</span></div>)`), (m, a, v, z) => `${a}<button class="ed-v" data-edf="${f}" title="${esc(L3('Edit', 'تعديل'))}">${v}${edPen()}</button>${z}`); };
   wrap(esc(t('Due')), 'due'); wrap(esc(t('Priority')), 'priority'); wrap(esc(t('Requester')), 'requester');
-  if (edTypeOk(tk)) wrap(esc(t('Type')), 'type');
+  if (edTypeOk(tk)) { const rk = `<div class="pp-r"><span class="pp-k">${esc(t('Received'))}</span>`; h = h.replace(rk, `<div class="pp-r"><span class="pp-k">${esc(t('Type'))}</span><span class="pp-v"><button class="ed-v" data-edf="type" title="${esc(L3('Edit', 'تعديل'))}"><span>${esc(tyl(tk.type))}</span>${edPen()}</button></span></div>` + rk); }
   if (tk.tags && tk.tags.length) wrap(esc(isAr() ? 'الوسوم' : 'Tags'), 'tags');
   else { const rk = `<div class="pp-r"><span class="pp-k">${isAr() ? 'التقرير' : 'Report'}</span>`; h = h.replace(rk, `<div class="pp-r"><span class="pp-k">${esc(isAr() ? 'الوسوم' : 'Tags')}</span><span class="pp-v"><button class="ed-v muted" data-edf="tags">${esc(L3('Add tags', 'إضافة وسوم'))}${edPen()}</button></span></div>` + rk); }
   h = h.replace('<div class="pp-client">', `<button class="pp-client ed-v ed-blk" data-edf="client" title="${esc(L3('Change client', 'تغيير العميل'))}">`).replace(/(<button class="pp-client[^>]*>[\s\S]*?<\/span>)<\/div>/, `$1${edPen()}</button>`);
